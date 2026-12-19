@@ -24,6 +24,8 @@
     </div>
     <p id="ambient-status" class="status" role="status">Choose a preview.</p>
     <audio id="ambient-player" controls loop aria-label="Ambient preview"></audio>
+    <div class="row"><button id="ambient-pack" class="primary">Download all three WAVs</button></div>
+    <br>
     <small>Sample licence. You may use and adapt the audio in personal or commercial projects. Standalone redistribution or resale of these WAV files is excluded.</small>
   </section>
   <section id="choir">
@@ -58,7 +60,7 @@
 <script>
 "use strict";
 
-const rate = 22050;
+const rate = 44100;
 const tau = Math.PI * 2;
 const loopSeconds = 12;
 const loopNames = {air: "Airlock hum", rain: "Rain on the dome", signal: "Signal at dawn"};
@@ -100,6 +102,53 @@ function wave(channels) {
     });
   }
   return new Blob([bytes], {type: "audio/wav"});
+}
+
+async function zipFiles(files) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const directoryParts = [];
+  let localSize = 0;
+  let directorySize = 0;
+  for (const [filename, blob] of files) {
+    const name = encoder.encode(filename);
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+    crc ^= 0xffffffff;
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(12, 0x21, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, bytes.length, true);
+    local.setUint32(22, bytes.length, true);
+    local.setUint16(26, name.length, true);
+    const directory = new DataView(new ArrayBuffer(46));
+    directory.setUint32(0, 0x02014b50, true);
+    directory.setUint16(4, 20, true);
+    directory.setUint16(6, 20, true);
+    directory.setUint16(14, 0x21, true);
+    directory.setUint32(16, crc, true);
+    directory.setUint32(20, bytes.length, true);
+    directory.setUint32(24, bytes.length, true);
+    directory.setUint16(28, name.length, true);
+    directory.setUint32(42, localSize, true);
+    localParts.push(local.buffer, name, bytes);
+    directoryParts.push(directory.buffer, name);
+    localSize += local.byteLength + name.length + bytes.length;
+    directorySize += directory.byteLength + name.length;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, directorySize, true);
+  end.setUint32(16, localSize, true);
+  return new Blob([...localParts, ...directoryParts, end.buffer], {type: "application/zip"});
 }
 
 function randomGenerator(seed) {
@@ -260,6 +309,24 @@ function startPage() {
   for (const button of document.querySelectorAll("[data-wav]")) {
     button.onclick = () => playAmbient(button.dataset.wav, true);
   }
+  const packButton = get("ambient-pack");
+  packButton.onclick = async () => {
+    const status = get("ambient-status");
+    packButton.disabled = true;
+    status.textContent = "Preparing the WAV pack.";
+    try {
+      const files = Object.keys(loopNames).map(kind =>
+        [`Midnight-Observatory-${kind}.wav`, getWav(kind, () => makeLoop(kind))]);
+      const licence = "QuoteBriar Studio — Midnight Observatory\n\nYou may use and adapt these WAVs in personal or commercial projects. Standalone redistribution or resale of the WAV files is excluded.\n";
+      files.push(["Licence.txt", new Blob([licence], {type: "text/plain"})]);
+      saveBlob(await zipFiles(files), "Midnight-Observatory-WAV-pack.zip");
+      status.textContent = "Your WAV pack is ready.";
+    } catch {
+      status.textContent = "The pack could not be exported. Try the individual WAV buttons.";
+    } finally {
+      packButton.disabled = false;
+    }
+  };
   const playChoir = download => {
     const part = get("voice").value;
     const mode = get("mode").value;
@@ -345,8 +412,7 @@ function startPage() {
 }
 
 if (typeof document !== "undefined") startPage();
-if (typeof module !== "undefined") module.exports = {rate, wave, makeLoop, makeChoir, nextBeat};
+if (typeof module !== "undefined") module.exports = {rate, wave, zipFiles, makeLoop, makeChoir, nextBeat};
 
 </script>
 </html>
-
