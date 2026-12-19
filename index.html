@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Digital Samples | QuoteBriar Studio</title>
+<meta name="description" content="Free stereo ambient WAV loops, an eight-bar SATB practice exercise and a browser-based solo RPG oracle from QuoteBriar Studio.">
+<meta property="og:title" content="Free digital samples from QuoteBriar Studio">
+<meta property="og:description" content="Preview ambient sounds, practise four-part harmony or start a solo RPG thread.">
+<style>
+:root{color-scheme:dark;--ink:#f0f2ed;--muted:#b4bdba;--accent:#c8f4a5;--line:#384842;--panel:#17221f}
+*{box-sizing:border-box}body{margin:0;background:#0d1513;color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(1030px,100% - 36px);margin:auto;padding:55px 0}.brand,.tag{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,7vw,5.3rem);letter-spacing:-.065em;line-height:1.02;margin:10px 0 16px}h2{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1;letter-spacing:-.04em;margin:8px 0}p,small,.muted{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}a{color:var(--accent)}section{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,4vw,32px);background:var(--panel);margin:18px 0}.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:20px 0 15px}.track{background:#101a17;border:1px solid var(--line);border-radius:12px;padding:14px}.track p{font-size:.9rem;margin:4px 0 12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select,input{font:inherit;color:var(--ink);border:1px solid #607269;border-radius:8px;background:#111c18;padding:8px 11px}button,select{cursor:pointer}button:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#152015;border-color:var(--accent);font-weight:700}audio{display:block;width:100%;margin:13px 0}label{display:block;color:var(--muted);font-size:.9rem}label input,label select{display:block;width:100%;margin-top:3px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 12px}.thread{border-left:3px solid var(--accent);padding:7px 14px;margin:18px 0}.thread p{color:var(--ink)}ol{padding-left:24px}li{margin:0 0 9px}footer{color:var(--muted);font-size:.88rem;margin-top:25px}aside{margin-top:14px}.status{min-height:1.4em;color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<main>
+  <header><div class="brand">QuoteBriar Studio</div><h1>Three digital samples</h1><p>Original sound, harmony practice and a tool for solo storytelling.</p>
+  <nav aria-label="Jump to a sample"><a href="#ambient">Ambient loops</a><a href="#choir">Choir practice</a><a href="#oracle">Solo RPG oracle</a></nav></header>
+  <section id="ambient">
+    <div class="tag">Audio pack</div><h2>Midnight Observatory</h2>
+    <p>Three original 12-second stereo loops. Preview continuously or download the WAV files for this sample.</p>
+    <div class="tracks">
+      <div class="track"><h3>Airlock hum</h3><p>Low ventilation and a slow pulse.</p><div class="row"><button data-loop="air">Preview</button><button data-wav="air">WAV</button></div></div>
+      <div class="track"><h3>Rain on the dome</h3><p>Soft, scattered taps against glass.</p><div class="row"><button data-loop="rain">Preview</button><button data-wav="rain">WAV</button></div></div>
+      <div class="track"><h3>Signal at dawn</h3><p>A spacious synth chord that rises and recedes.</p><div class="row"><button data-loop="signal">Preview</button><button data-wav="signal">WAV</button></div></div>
+    </div>
+    <p id="ambient-status" class="status" role="status">Choose a preview.</p>
+    <audio id="ambient-player" controls loop aria-label="Ambient preview"></audio>
+    <small>Sample licence. You may use and adapt the audio in personal or commercial projects. Standalone redistribution or resale of these WAV files is excluded.</small>
+  </section>
+  <section id="choir">
+    <div class="tag">Music practice</div><h2>First Harmony</h2>
+    <p>An original eight-bar SATB exercise in C major at 84 bpm. Sing a part with its guide track, then try it against the other three. The guide voices are synthesized.</p>
+    <div class="fields">
+      <label>Part<select id="voice"><option value="s">Soprano · C4–G4</option><option value="a">Alto · G3–C4</option><option value="t">Tenor · D3–G3</option><option value="b">Bass · G2–C3</option></select></label>
+      <label>Playback<select id="mode"><option value="ensemble">Full ensemble</option><option value="solo">Selected part only</option><option value="minus">Ensemble without selected part</option></select></label>
+    </div>
+    <div class="row"><button id="choir-play" class="primary">Play exercise</button><button id="choir-wav">Download WAV</button></div>
+    <audio id="choir-player" controls aria-label="Choir exercise player"></audio>
+    <small>One bar of clicks before the entrance. Sustain a gentle “ah” for four beats per bar. <a href="#notes" id="show-notes">Show note sequence</a></small>
+    <p id="notes" hidden></p>
+  </section>
+  <section id="oracle">
+    <div class="tag">Browser game tool</div><h2>Threads of Fate</h2>
+    <p>Roll an event linked to your current location, recurring character and unresolved threat. Each roll advances, complicates or resolves the thread.</p>
+    <div class="fields">
+      <label>Location<input id="location" maxlength="70" value="the shuttered observatory"></label>
+      <label>Recurring character<input id="character" maxlength="70" value="Mara, the station keeper"></label>
+      <label>Unresolved threat<input id="threat" maxlength="120" value="a signal that is drawing something closer"></label>
+    </div>
+    <div class="row"><button id="advance" class="primary">Advance</button><button id="complicate">Complicate</button><button id="resolve">Resolve</button><button id="export">Download log</button><button id="reset">Clear history</button></div>
+    <div class="thread"><h3 id="thread-title">A thread is ready</h3><p id="thread-event">Choose how the next scene changes it.</p></div>
+    <p id="oracle-status" class="status" role="status"></p>
+    <ol id="history" reversed></ol>
+    <small>Story details and rolls stay in this browser when local storage is available.</small>
+  </section>
+  <footer>Free digital samples from QuoteBriar Studio. All audio and game controls run in your browser.</footer>
+</main>
+<script>
+"use strict";
+
+const rate = 22050;
+const tau = Math.PI * 2;
+const loopSeconds = 12;
+const loopNames = {air: "Airlock hum", rain: "Rain on the dome", signal: "Signal at dawn"};
+const voiceNames = {s: "Soprano", a: "Alto", t: "Tenor", b: "Bass"};
+const pitches = {
+  s: [64,65,64,67,67,62,62,60],
+  a: [60,57,57,55,55,57,59,55],
+  t: [55,53,52,50,52,53,53,52],
+  b: [48,48,48,47,48,45,43,48]
+};
+const beat = 60 / 84;
+const get = id => document.getElementById(id);
+
+function wave(channels) {
+  const size = channels[0].length;
+  const block = channels.length * 2;
+  const bytes = new ArrayBuffer(44 + size * block);
+  const view = new DataView(bytes);
+  const writeText = (offset, text) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  writeText(0, "RIFF");
+  view.setUint32(4, bytes.byteLength - 8, true);
+  writeText(8, "WAVE");
+  writeText(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels.length, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * block, true);
+  view.setUint16(32, block, true);
+  view.setUint16(34, 16, true);
+  writeText(36, "data");
+  view.setUint32(40, size * block, true);
+  for (let n = 0; n < size; n++) {
+    channels.forEach((channel, c) => {
+      const sample = Math.max(-1, Math.min(1, channel[n]));
+      view.setInt16(44 + n * block + c * 2, Math.round(sample * 32767), true);
+    });
+  }
+  return new Blob([bytes], {type: "audio/wav"});
+}
+
+function randomGenerator(seed) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+function makeLoop(kind) {
+  const size = rate * loopSeconds;
+  const random = randomGenerator(31415);
+  const channels = [new Float32Array(size), new Float32Array(size)];
+  const tone = (frequency, phase, cycle) => Math.sin(tau * (Math.round(frequency * loopSeconds) * cycle + phase));
+  for (const [side, samples] of channels.entries()) {
+    const phase = side * 0.08;
+    const airBands = Array.from({length: 13}, (_, i) => ({
+      hz: 57 + 18 * i + random() * 15,
+      phase: random(),
+      gain: 0.031 / (1 + i * 0.12)
+    }));
+    for (let n = 0; n < size; n++) {
+      const cycle = n / size;
+      let value = 0;
+      if (kind === "air" || kind === "rain") {
+        for (const band of airBands) value += band.gain * tone(band.hz, band.phase, cycle);
+        value *= 0.55 + 0.25 * tone(1 / loopSeconds, phase, cycle);
+        if (kind === "air") value += 0.09 * tone(55, phase, cycle) + 0.03 * tone(110, phase, cycle);
+        else value *= 0.43;
+      } else {
+        const swell = 0.36 + 0.33 * tone(1 / loopSeconds, 0.76 + phase, cycle);
+        [110, 164.81, 220, 261.63, 329.63].forEach((hz, i) => {
+          value += swell * 0.105 * tone(hz, phase * (i + 1) + i * 0.03, cycle) / (1 + i * 0.45);
+          value += swell * 0.018 * tone(hz * 2.002, i * 0.14, cycle);
+        });
+      }
+      samples[n] = value;
+    }
+  }
+  if (kind === "rain") {
+    for (let drop = 0; drop < 325; drop++) {
+      const start = Math.floor(random() * size);
+      const duration = Math.round(rate * (0.018 + 0.06 * random()));
+      const hz = 480 + 1550 * random();
+      const amplitude = 0.017 + 0.041 * random();
+      const pan = random();
+      for (let n = 0; n < duration; n++) {
+        const x = n / duration;
+        const tap = amplitude * Math.sin(tau * hz * n / rate) * Math.sin(Math.PI * x) * Math.exp(-3.7 * x);
+        const target = (start + n) % size;
+        channels[0][target] += tap * pan;
+        channels[1][target] += tap * (1 - pan);
+      }
+    }
+  }
+  return channels;
+}
+
+function makeChoir(selected, mode) {
+  const left = new Float32Array(Math.ceil(rate * beat * 36));
+  const right = new Float32Array(left.length);
+  const active = Object.keys(pitches).filter(part =>
+    mode === "ensemble" || (mode === "solo" ? part === selected : part !== selected));
+  for (let count = 0; count < 4; count++) {
+    const start = Math.round(count * beat * rate);
+    for (let n = 0; n < 420; n++) {
+      const click = 0.16 * Math.sin(tau * (count === 0 ? 1600 : 1050) * n / rate) * Math.exp(-n / 95);
+      left[start + n] = right[start + n] = click;
+    }
+  }
+  const pans = {s: 0.38, a: 0.62, t: 0.32, b: 0.68};
+  for (const part of active) {
+    for (const [bar, midi] of pitches[part].entries()) {
+      const start = Math.round((4 + bar * 4) * beat * rate);
+      const end = Math.min(left.length, Math.round((8 + bar * 4) * beat * rate));
+      const hz = 440 * Math.pow(2, (midi - 69) / 12);
+      for (let n = start; n < end; n++) {
+        const t = (n - start) / rate;
+        const tail = (end - n) / rate;
+        const env = Math.min(1, t / 0.09, tail / 0.14);
+        const vibrato = 0.07 * Math.sin(tau * 5.2 * t) * Math.min(1, t);
+        const phase = tau * hz * t + vibrato;
+        const formant = Math.sin(phase) + 0.24 * Math.sin(phase * 2) +
+          0.15 * Math.sin(phase * 3) + 0.045 * Math.sin(phase * 4);
+        const sample = env * formant * (mode === "solo" ? 0.27 : 0.13);
+        const pan = mode === "solo" ? 0.5 : pans[part];
+        left[n] += sample * pan;
+        right[n] += sample * (1 - pan);
+      }
+    }
+  }
+  return [left, right];
+}
+
+const audioCache = new Map();
+function getWav(key, synth) {
+  if (!audioCache.has(key)) audioCache.set(key, wave(synth()));
+  return audioCache.get(key);
+}
+
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+async function playWave(player, blob, otherPlayer, status) {
+  otherPlayer.pause();
+  if (player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
+  player.src = URL.createObjectURL(blob);
+  try { await player.play(); }
+  catch { if (status) status.textContent = "Use the player’s play button to start."; }
+}
+
+const beats = {
+  advance: [
+    ["a broken seal", (c, p) => `${c.character} finds ${p} and recognises a broken seal beside it. The mark points deeper into ${c.location}.`],
+    ["an annotated route", (c, p) => `At ${c.location}, ${c.character} traces ${p} to an annotated route. It reveals one practical way to approach ${c.threat}.`],
+    ["an unexpected witness", (c, p) => `Following ${p}, ${c.character} introduces you to an unexpected witness. They saw ${c.threat} take shape near ${c.location}.`]
+  ],
+  complicate: [
+    ["a disputed account", (c, p) => `${c.character} says ${p} tells only half the story. A disputed account makes your next move against ${c.threat} riskier.`],
+    ["a closing deadline", (c, p) => `${p} reveals a closing deadline at ${c.location}. ${c.character} can help you act in time if you give something up.`],
+    ["an unwelcome bargain", (c, p) => `Someone at ${c.location} offers ${c.character} an unwelcome bargain in exchange for ${p}. Taking it may contain ${c.threat} at a cost.`]
+  ],
+  resolve: [
+    ["a costly agreement", (c, p) => `${c.character} uses ${p} to secure a costly agreement. It ends the immediate danger from ${c.threat}. Decide what the agreement cost.`],
+    ["a decisive discovery", (c, p) => `At ${c.location}, ${c.character} connects ${p} to a decisive discovery that ends ${c.threat}. What changes for the character now?`]
+  ]
+};
+
+function nextBeat(kind, context, history, random = Math.random) {
+  const current = history.find(entry => entry.threat === context.threat);
+  if (current?.kind === "resolve") return null;
+  const options = beats[kind].filter(([motif]) => motif !== current?.motif);
+  const [motif, render] = options[Math.floor(random() * options.length)];
+  return {kind, motif, threat: context.threat, event: render(context, current?.motif || "the first solid clue")};
+}
+
+function startPage() {
+  const ambient = get("ambient-player");
+  const choir = get("choir-player");
+  const playAmbient = (kind, download) => {
+    const blob = getWav(kind, () => makeLoop(kind));
+    if (download) saveBlob(blob, `Midnight-Observatory-${kind}.wav`);
+    else {
+      const status = get("ambient-status");
+      status.textContent = loopNames[kind] + " · loop preview";
+      playWave(ambient, blob, choir, status);
+    }
+  };
+  for (const button of document.querySelectorAll("[data-loop]")) {
+    button.onclick = () => playAmbient(button.dataset.loop, false);
+  }
+  for (const button of document.querySelectorAll("[data-wav]")) {
+    button.onclick = () => playAmbient(button.dataset.wav, true);
+  }
+  const playChoir = download => {
+    const part = get("voice").value;
+    const mode = get("mode").value;
+    const key = `${mode}-${mode === "ensemble" ? "all" : part}`;
+    const blob = getWav(key, () => makeChoir(part, mode));
+    if (download) saveBlob(blob, `First-Harmony-${key}.wav`);
+    else playWave(choir, blob, ambient);
+  };
+  get("choir-play").onclick = () => playChoir(false);
+  get("choir-wav").onclick = () => playChoir(true);
+  get("show-notes").onclick = event => {
+    event.preventDefault();
+    const notes = get("notes");
+    notes.hidden = !notes.hidden;
+    get("show-notes").textContent = notes.hidden ? "Show note sequence" : "Hide note sequence";
+    notes.textContent = Object.keys(pitches).map(part => {
+      const names = pitches[part].map(note =>
+        ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","B♭","B"][note % 12] + (Math.floor(note / 12) - 1));
+      return voiceNames[part] + " — " + names.join(" · ");
+    }).join(" / ");
+  };
+
+  const storageKey = "quotebriar-threads-sample-v1";
+  const fields = ["location", "character", "threat"];
+  let history = [];
+  let persistent = true;
+  const context = () => Object.fromEntries(fields.map(id => [id, get(id).value.trim()]));
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved && Array.isArray(saved.history)) {
+      history = saved.history.filter(item => item && typeof item.event === "string" &&
+        typeof item.threat === "string" && Object.hasOwn(beats, item.kind)).slice(0, 100);
+      for (const id of fields) if (typeof saved.context?.[id] === "string") get(id).value = saved.context[id];
+    }
+  } catch { persistent = false; }
+  const persist = () => {
+    try { localStorage.setItem(storageKey, JSON.stringify({context: context(), history})); }
+    catch { persistent = false; }
+  };
+  const render = () => {
+    const latest = history[0];
+    const heading = latest ? latest.kind[0].toUpperCase() + latest.kind.slice(1) + " · " + latest.motif : "A thread is ready";
+    get("thread-title").textContent = heading;
+    get("thread-event").textContent = latest?.event || "Choose how the next scene changes it.";
+    get("history").replaceChildren(...history.slice(1).map(item => {
+      const li = document.createElement("li");
+      li.textContent = item.event;
+      return li;
+    }));
+    get("export").disabled = history.length === 0;
+    get("reset").disabled = history.length === 0;
+  };
+  for (const id of fields) get(id).oninput = persist;
+  for (const kind of Object.keys(beats)) get(kind).onclick = () => {
+    const current = context();
+    const status = get("oracle-status");
+    if (Object.values(current).some(value => !value)) {
+      status.textContent = "Enter a location, character and threat first.";
+      return;
+    }
+    const entry = nextBeat(kind, current, history);
+    if (!entry) {
+      status.textContent = "This threat is resolved. Change the threat field to start a new thread.";
+      return;
+    }
+    history = [entry, ...history].slice(0, 100);
+    persist();
+    render();
+    status.textContent = persistent ? "" : "Local storage is unavailable. Download your log to keep it.";
+  };
+  get("export").onclick = () => {
+    const log = [...history].reverse().map((item, index) => `${index + 1}. ${item.kind}\n${item.event}`).join("\n\n");
+    saveBlob(new Blob(["Threads of Fate\n\n", log], {type: "text/plain"}), "Threads-of-Fate-log.txt");
+  };
+  get("reset").onclick = () => {
+    if (!window.confirm("Clear the saved event history?")) return;
+    history = [];
+    persist();
+    render();
+    get("oracle-status").textContent = "History cleared.";
+  };
+  render();
+}
+
+if (typeof document !== "undefined") startPage();
+if (typeof module !== "undefined") module.exports = {rate, wave, makeLoop, makeChoir, nextBeat};
+
+</script>
+</html>
+
